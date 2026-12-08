@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="100%" stop-color="#131630"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="90" y1="70" x2="710" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg2)"/>
+  <circle cx="620" cy="110" r="180" fill="#8B5CF6" fill-opacity="0.14"/>
+  <circle cx="170" cy="360" r="170" fill="#3B82F6" fill-opacity="0.14"/>
+  <rect x="64" y="54" width="672" height="372" rx="18" fill="#0B1124" stroke="url(#card2)" stroke-width="2"/>
+  <!-- Left Account Card -->
+  <rect x="92" y="88" width="290" height="170" rx="14" fill="#131C3A" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <text x="116" y="122" fill="#A78BFA" font-family="monospace" font-size="12">JAVA + JDBC LEDGER</text>
+  <text x="116" y="156" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="22">Account Summary</text>
+  <text x="116" y="186" fill="#94A3B8" font-family="sans-serif" font-size="13">Deposit • Withdraw • Balance</text>
+  <rect x="116" y="208" width="110" height="28" rx="7" fill="#8B5CF6" fill-opacity="0.28" stroke="#8B5CF6" stroke-opacity="0.6"/>
+  <text x="171" y="226" text-anchor="middle" fill="#DDD6FE" font-family="monospace" font-size="11">ACID Verified</text>
+  <!-- MySQL Cylinder / DB Node -->
+  <rect x="92" y="278" width="290" height="114" rx="14" fill="#090F22" stroke="#1E293B"/>
+  <text x="116" y="312" fill="#38BDF8" font-family="monospace" font-size="13">MySQL Connected</text>
+  <text x="116" y="338" fill="#CBD5E1" font-family="monospace" font-size="11">Driver: com.mysql.cj.jdbc</text>
+  <text x="116" y="362" fill="#94A3B8" font-family="monospace" font-size="11">Tables: accounts, transactions</text>
+  <!-- Right Transaction Table -->
+  <rect x="406" y="88" width="302" height="304" rx="14" fill="#080D1D" stroke="#1E293B"/>
+  <text x="430" y="122" fill="#E2E8F0" font-family="sans-serif" font-weight="600" font-size="15">Transaction History</text>
+  <rect x="430" y="144" width="254" height="46" rx="8" fill="#111B36"/>
+  <text x="446" y="166" fill="#34D399" font-family="monospace" font-size="12">+ DEPOSIT</text>
+  <text x="446" y="181" fill="#94A3B8" font-family="monospace" font-size="10">PreparedStatement Commit</text>
+  <rect x="430" y="204" width="254" height="46" rx="8" fill="#111B36"/>
+  <text x="446" y="226" fill="#F472B6" font-family="monospace" font-size="12">- WITHDRAWAL</text>
+  <text x="446" y="241" fill="#94A3B8" font-family="monospace" font-size="10">Balance Guard Checked</text>
+  <rect x="430" y="264" width="254" height="46" rx="8" fill="#111B36"/>
+  <text x="446" y="286" fill="#60A5FA" font-family="monospace" font-size="12">= BALANCE ENQUIRY</text>
+  <text x="446" y="301" fill="#94A3B8" font-family="monospace" font-size="10">JDBC ResultSet Sync</text>
+  <rect x="430" y="324" width="254" height="46" rx="8" fill="#111B36"/>
+  <text x="446" y="346" fill="#A78BFA" font-family="monospace" font-size="12">+ ACCOUNT CREATED</text>
+  <text x="446" y="361" fill="#94A3B8" font-family="monospace" font-size="10">Unique Account ID Issued</text>
+</svg>

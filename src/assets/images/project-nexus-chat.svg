@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060B18"/>
+      <stop offset="100%" stop-color="#0B192C"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="80" y1="60" x2="720" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg3)"/>
+  <circle cx="200" cy="120" r="180" fill="#06B6D4" fill-opacity="0.14"/>
+  <circle cx="610" cy="370" r="170" fill="#3B82F6" fill-opacity="0.14"/>
+  <rect x="64" y="54" width="672" height="372" rx="18" fill="#0A1324" stroke="url(#card3)" stroke-width="2"/>
+  <!-- Sidebar contacts -->
+  <rect x="86" y="78" width="210" height="324" rx="12" fill="#070E1D" stroke="#1E293B"/>
+  <text x="106" y="108" fill="#22D3EE" font-family="sans-serif" font-weight="700" font-size="16">NEXUS CHAT</text>
+  <rect x="104" y="124" width="174" height="30" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="118" y="143" fill="#64748B" font-family="sans-serif" font-size="11">Search contacts...</text>
+  <rect x="104" y="170" width="174" height="52" rx="10" fill="#13223F" stroke="#06B6D4" stroke-opacity="0.5"/>
+  <circle cx="128" cy="196" r="14" fill="#06B6D4" fill-opacity="0.25"/>
+  <circle cx="138" cy="206" r="4" fill="#10B981"/>
+  <rect x="152" y="186" width="84" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="152" y="200" width="60" height="6" rx="3" fill="#22D3EE" fill-opacity="0.7"/>
+  <rect x="104" y="234" width="174" height="52" rx="10" fill="#0E172C"/>
+  <circle cx="128" cy="260" r="14" fill="#3B82F6" fill-opacity="0.25"/>
+  <circle cx="138" cy="270" r="4" fill="#10B981"/>
+  <rect x="152" y="250" width="96" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="152" y="264" width="70" height="6" rx="3" fill="#64748B"/>
+  <!-- Chat window -->
+  <rect x="314" y="78" width="400" height="324" rx="12" fill="#070E1D" stroke="#1E293B"/>
+  <rect x="314" y="78" width="400" height="48" rx="12" fill="#0E1930"/>
+  <circle cx="342" cy="102" r="6" fill="#10B981"/>
+  <text x="358" y="106" fill="#F1F5F9" font-family="sans-serif" font-weight="600" font-size="13">Socket.IO Real-Time Channel • JWT Secured</text>
+  <!-- Bubbles -->
+  <rect x="338" y="148" width="230" height="46" rx="12" fill="#15223B"/>
+  <text x="354" y="168" fill="#E2E8F0" font-family="sans-serif" font-size="12">Connected to MongoDB &amp; Socket.IO</text>
+  <text x="354" y="184" fill="#64748B" font-family="monospace" font-size="10">online status emitted</text>
+  <rect x="448" y="212" width="242" height="46" rx="12" fill="#0891B2"/>
+  <text x="464" y="232" fill="#FFFFFF" font-family="sans-serif" font-size="12">Private message persisted in DB!</text>
+  <text x="464" y="248" fill="#CFFAFE" font-family="monospace" font-size="10">private_message -&gt; delivered</text>
+  <rect x="338" y="276" width="205" height="42" rx="12" fill="#15223B"/>
+  <text x="354" y="301" fill="#CBD5E1" font-family="sans-serif" font-size="12">Context menu delete synced</text>
+  <!-- Input bar -->
+  <rect x="334" y="344" width="300" height="38" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="350" y="367" fill="#64748B" font-family="sans-serif" font-size="12">Type a real-time message...</text>
+  <rect x="646" y="344" width="52" height="38" rx="10" fill="#06B6D4"/>
+  <text x="672" y="367" text-anchor="middle" fill="#042F2E" font-family="sans-serif" font-weight="700" font-size="12">Send</text>
+</svg>
