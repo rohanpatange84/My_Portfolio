@@ -8,6 +8,7 @@ import {
   Server,
   UserCheck,
 } from 'lucide-react';
+import aboutDeveloperVisual from '../../assets/images/about-developer.svg';
 import { portfolioConfig } from '../../config/portfolioConfig';
 import { SectionHeading } from '../common/SectionHeading';
 
@@ -55,31 +56,16 @@ export function AboutSection() {
           >
             <div className="glass-card glass-card-hover relative mx-auto max-w-sm overflow-hidden rounded-3xl p-6">
               <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-slate-700/70 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950">
-                {personal.profileImage ? (
-                  <img
-                    src={personal.profileImage}
-                    alt={`${personal.name} portrait`}
-                    className="h-full w-full object-cover object-top"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                    <div className="relative mb-5 flex h-28 w-28 items-center justify-center rounded-full border-2 border-cyan-400/50 bg-gradient-to-br from-blue-600/30 via-purple-600/30 to-cyan-500/30 shadow-[0_0_40px_rgba(59,130,246,0.28)]">
-                      <span className="font-mono text-3xl font-extrabold text-white">
-                        {personal.initials}
-                      </span>
-                    </div>
-                    <p className="text-sm font-semibold text-slate-200">
-                      Profile Photo Placeholder
-                    </p>
-                    <p className="mt-1.5 max-w-[220px] text-xs leading-relaxed text-slate-400">
-                      Add your portrait in{' '}
-                      <code className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[11px] text-cyan-300">
-                        src/config/portfolioConfig.js
-                      </code>
-                    </p>
-                  </div>
-                )}
+                <img
+                  src={personal.aboutImage || aboutDeveloperVisual}
+                  alt={
+                    personal.aboutImage
+                      ? `${personal.name} portrait`
+                      : `${personal.name} Java Full Stack Architecture visual`
+                  }
+                  className="h-full w-full object-cover object-top"
+                  loading="lazy"
+                />
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-3 text-xs">

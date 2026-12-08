@@ -29,8 +29,11 @@ export const portfolioConfig = {
       'My core strength lies in designing structured, maintainable backend systems using Core Java, OOP principles, JDBC, Hibernate/JPA, and the Spring Boot ecosystem, paired with responsive, component-driven interfaces in React.js.',
       'I enjoy solving algorithmic and architectural problems, optimizing relational and NoSQL database workflows across MySQL, PostgreSQL, and MongoDB, and turning ideas into practical, production-ready software applications.',
     ],
-    // Replace with e.g. `${base}images/profile.jpg` once you add your photo in public/images/
+    // Hero section profile photo (public/images/profile.jpg)
     profileImage: `${base}images/profile.jpg`,
+    // Optional separate photo for About Me (e.g. `${base}images/about.jpg`),
+    // or keep null to show the Java Full Stack developer visual in About Me.
+    aboutImage: null,
   },
 
   links: {

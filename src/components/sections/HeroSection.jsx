@@ -16,7 +16,6 @@ import { useEffect, useState } from 'react';
 import { portfolioConfig } from '../../config/portfolioConfig';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 import { GlowButton } from '../common/GlowButton';
-import { Hero3DCanvas } from './Hero3DCanvas';
 
 const FLOATING_TECH = [
   {
@@ -200,67 +199,130 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right column: 3D Visual + Code Card + Floating Icons */}
+        {/* Right column: Animated Profile Photo + Floating Tech Icons */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1 }
+              : { opacity: 0, scale: 0.8, y: 28, filter: 'blur(8px)' }
+          }
+          animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.85,
+            delay: prefersReducedMotion ? 0 : 1.0,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="relative flex items-center justify-center lg:col-span-5"
         >
-          <div className="relative flex w-full max-w-md flex-col items-center justify-center rounded-3xl border border-blue-500/25 bg-navy-900/60 p-6 shadow-[0_0_70px_rgba(59,130,246,0.16)] backdrop-blur-xl sm:p-8">
-            <Hero3DCanvas />
+          <motion.div
+            animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className="relative flex w-full max-w-sm flex-col items-center justify-center rounded-3xl border border-blue-500/30 bg-navy-900/65 p-5 shadow-[0_0_80px_rgba(59,130,246,0.2)] backdrop-blur-xl sm:p-6"
+          >
+            {/* Animated Ambient Glow Behind Photo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 -z-10 rounded-[2rem] bg-gradient-to-tr from-blue-500/30 via-purple-500/25 to-cyan-400/30 blur-2xl"
+            />
 
-            {/* Stylized Developer Snippet Card */}
-            <div className="mt-2 w-full rounded-2xl border border-slate-800/90 bg-navy-950/90 p-4 font-mono text-xs shadow-inner">
-              <div className="mb-2.5 flex items-center justify-between border-b border-slate-800/80 pb-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+            {/* Animated Photo Frame */}
+            <div className="group relative aspect-[4/4.4] w-full overflow-hidden rounded-2xl border border-cyan-400/35 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 shadow-inner">
+              {!prefersReducedMotion && (
+                <motion.div
+                  initial={{ x: '-120%' }}
+                  animate={{ x: '220%' }}
+                  transition={{
+                    duration: 1.4,
+                    delay: 1.25,
+                    ease: 'easeInOut',
+                  }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 z-10 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                />
+              )}
+
+              {personal.profileImage ? (
+                <motion.img
+                  initial={
+                    prefersReducedMotion ? false : { scale: 1.12, opacity: 0 }
+                  }
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.9,
+                    delay: prefersReducedMotion ? 0 : 1.05,
+                    ease: 'easeOut',
+                  }}
+                  src={personal.profileImage}
+                  alt={`${personal.name} - ${personal.role}`}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center">
+                  <span className="font-mono text-4xl font-extrabold text-gradient">
+                    {personal.initials}
+                  </span>
                 </div>
-                <span className="text-[11px] text-slate-400">DeveloperProfile.java</span>
+              )}
+
+              {/* Subtle Bottom Name/Role Overlay */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-transparent px-4 pb-3.5 pt-8">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-bold text-white">
+                      {personal.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-cyan-300">
+                      {personal.role}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                    Available
+                  </span>
+                </div>
               </div>
-              <pre className="overflow-x-auto leading-relaxed text-slate-300">
-                <code>
-                  <span className="text-purple-400">@RestController</span>
-                  {'\n'}
-                  <span className="text-blue-400">public class</span>{' '}
-                  <span className="text-cyan-300">RohanPatange</span> {'{'}
-                  {'\n  '}String focus ={' '}
-                  <span className="text-emerald-300">&quot;Java Full Stack&quot;</span>;
-                  {'\n  '}String stack ={' '}
-                  <span className="text-emerald-300">&quot;Spring Boot + React&quot;</span>;
-                  {'\n'}
-                  {'}'}
-                </code>
-              </pre>
             </div>
 
             {/* Floating Technology Badges */}
-            {FLOATING_TECH.map((tech) => {
+            {FLOATING_TECH.map((tech, idx) => {
               const Icon = tech.icon;
               return (
                 <motion.div
                   key={tech.label}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }
+                  }
                   animate={
                     prefersReducedMotion
-                      ? undefined
-                      : { y: [0, -8, 0] }
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 1, scale: 1, y: [0, -8, 0] }
                   }
-                  transition={{
-                    duration: 3.6,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: tech.delay,
-                  }}
-                  className={`absolute ${tech.pos} flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold backdrop-blur-md shadow-lg ${tech.color}`}
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          opacity: { duration: 0.4, delay: 1.2 + idx * 0.08 },
+                          scale: { duration: 0.4, delay: 1.2 + idx * 0.08 },
+                          y: {
+                            duration: 3.6,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                            delay: tech.delay,
+                          },
+                        }
+                  }
+                  className={`absolute ${tech.pos} z-20 flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md ${tech.color}`}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{tech.label}</span>
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
